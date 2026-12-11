@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Cakes Sacramento | Custom Cakes & Cupcakes in Sacramento & Elk Grove</title>
+<meta name="description" content="Mini Cakes Sacramento is a licensed micro bakery by Chef Steph Carter. Custom celebration cakes, gourmet cupcakes, cinnamon rolls and cake pops. Order on Bakesy, DoorDash, or porch pickup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F48FB1;--pink-d:#E2709A;--cream:#FFF5F7;--choc:#5D4037;--white:#FFFFFF;--soft:#FCE4EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--choc);background:var(--cream);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
+h3{font-size:1.3rem;margin-bottom:.4rem}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--pink-d);outline-offset:3px}
+.script{font-family:'Sacramento',cursive;font-size:2.2rem;color:var(--pink-d);line-height:1}
+
+/* ===== Floral edge layer ===== */
+.flora{position:fixed;inset:0;pointer-events:none;z-index:0}
+.flora svg{position:absolute;width:220px;height:220px;opacity:.2}
+.f-tl{top:60px;left:-30px}.f-tr{top:60px;right:-30px;transform:scaleX(-1)}
+.f-bl{bottom:-30px;left:-30px;transform:scaleY(-1)}.f-br{bottom:-30px;right:-30px;transform:scale(-1)}
+.f-ml{top:45%;left:-60px;opacity:.15!important;width:150px!important}.f-mr{top:55%;right:-60px;transform:scaleX(-1);opacity:.15!important;width:150px!important}
+
+/* ===== Header ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.25rem}
+.logo{background:none;border:0;cursor:pointer;text-align:center;color:var(--choc)}
+.logo b{display:block;font-family:'Sacramento',cursive;font-weight:400;font-size:2.4rem;color:var(--pink);line-height:.9}
+.logo small{font-family:'Josefin Sans',sans-serif;letter-spacing:.45em;font-size:.68rem;color:#8d7b76}
+.links{display:flex;gap:.3rem;list-style:none}
+.links button{background:none;border:0;cursor:pointer;font:600 .95rem 'Nunito',sans-serif;color:var(--choc);padding:.5rem .85rem;border-radius:999px;transition:background .2s,color .2s}
+.links button:hover{background:var(--cream)}
+.links button.active{background:var(--pink);color:var(--white)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:10px;width:24px;height:2px;background:var(--choc);transition:.3s;content:""}
+.burger span{top:21px}.burger span::before{top:-7px;left:0}.burger span::after{top:7px;left:0}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+
+/* ===== Pages ===== */
+main{position:relative;z-index:1}
+.page{display:none;opacity:0;transition:opacity .45s ease}
+.page.show{display:block}.page.in{opacity:1}
+section{padding:4.5rem 1.25rem}
+.wrap{max-width:1100px;margin:auto}
+.center{text-align:center}
+.lead{max-width:620px;margin:0 auto 2.5rem;font-size:1.08rem}
+.btn{display:inline-block;text-decoration:none;cursor:pointer;border:2px solid var(--pink);font:700 1rem 'Nunito',sans-serif;padding:.85rem 1.6rem;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-fill{background:var(--pink);color:var(--white)}.btn-fill:hover{background:var(--pink-d);border-color:var(--pink-d)}
+.btn-line{background:var(--white);color:var(--choc)}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.white{background:var(--white)}
+.tag{display:inline-block;background:var(--cream);border:1px solid var(--pink);color:var(--choc);font-size:.85rem;padding:.25rem .8rem;border-radius:999px;margin:.2rem .15rem}
+
+/* Hero */
+.hero{min-height:82vh;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;max-width:1180px;margin:auto}
+.hero p{font-size:1.15rem;margin:1.1rem 0 2rem;max-width:520px}
+.hero-art{position:relative;aspect-ratio:1;border-radius:50% 50% 46% 54%/55% 45% 55% 45%;overflow:hidden;border:10px solid var(--white);box-shadow:0 25px 60px rgba(244,143,177,.35)}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero-chip{position:absolute;bottom:8%;left:-6%;background:var(--white);padding:.8rem 1.2rem;border-radius:18px;box-shadow:0 10px 30px rgba(93,64,55,.12);font-weight:700}
+.hero-wrap{position:relative}
+
+/* Cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.fav{background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 8px 28px rgba(93,64,55,.08)}
+.fav img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.fav div{padding:1.3rem 1.4rem 1.6rem}
+.love{background:var(--choc);color:var(--white)}
+.love blockquote{font-family:'Fraunces',serif;font-size:1.2rem;background:rgba(255,255,255,.07);border-left:4px solid var(--pink);padding:1.4rem 1.6rem;border-radius:0 18px 18px 0}
+.love cite{display:block;margin-top:.7rem;font:600 .9rem 'Nunito',sans-serif;color:var(--pink);font-style:normal}
+.badge{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:2.2rem}
+.badge span{border:2px dashed var(--pink);border-radius:999px;padding:.6rem 1.4rem;font-weight:700}
+
+/* Menu */
+.menu-card{background:var(--white);border-radius:28px;padding:2rem;border-top:6px solid var(--pink);box-shadow:0 8px 28px rgba(93,64,55,.07)}
+.menu-card .ico{font-size:2.2rem}
+.menu-card p{margin:.5rem 0 1rem}
+.price{font-size:.9rem;color:#8d7b76;margin-top:.8rem}
+.info{background:linear-gradient(135deg,var(--pink),#F8BBD0);color:var(--white);border-radius:28px;padding:2.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.info h3{color:var(--white)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;counter-reset:s;position:relative}
+.step{background:var(--white);border-radius:24px;padding:2rem 1.6rem;text-align:center;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:56px;height:56px;margin:-3.6rem auto 1rem;background:var(--pink);color:var(--white);border-radius:50%;font:600 1.5rem 'Fraunces',serif;border:5px solid var(--cream)}
+.form{background:var(--white);border-radius:28px;padding:2.2rem;max-width:760px;margin:auto;box-shadow:0 10px 36px rgba(244,143,177,.2)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-weight:700;font-size:.9rem;margin:.8rem 0 .3rem}
+input,select,textarea{width:100%;font:1rem 'Nunito',sans-serif;color:var(--choc);padding:.75rem 1rem;border:1.5px solid #F8BBD0;border-radius:14px;background:var(--cream)}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:.9rem;margin-top:.8rem;min-height:1.2em}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.gal{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--soft)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:2.2rem 1.2rem 1rem;background:linear-gradient(transparent,rgba(93,64,55,.85));color:var(--white)}
+.gal figcaption b{font-family:'Fraunces',serif;font-size:1.15rem;display:block}
+
+/* Story */
+.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:center}
+.story img{border-radius:200px 200px 28px 28px;border:8px solid var(--white);box-shadow:0 20px 50px rgba(93,64,55,.15)}
+.story p{margin-bottom:1rem}
+.val{background:var(--cream);border-radius:24px;padding:2rem;text-align:center}
+.val .ico{font-size:2.4rem;margin-bottom:.5rem}
+
+/* Contact */
+.act{display:block;text-decoration:none;background:var(--white);border-radius:24px;padding:1.8rem 1.4rem;text-align:center;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.act:hover{border-color:var(--pink);transform:translateY(-4px)}
+.act .ico{font-size:2.2rem}
+.act small{display:block;margin-top:.3rem;color:#8d7b76;word-break:break-word}
+.faq{max-width:760px;margin:auto}
+.q{background:var(--white);border-radius:18px;margin-bottom:.9rem;overflow:hidden}
+.q button{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:1.2rem 1.4rem;font:600 1.08rem 'Fraunces',serif;color:var(--choc);display:flex;justify-content:space-between;gap:1rem}
+.q button::after{content:"+";color:var(--pink-d);font-size:1.4rem;transition:transform .3s}
+.q button[aria-expanded=true]::after{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.4rem}
+.q .a p{padding-bottom:1.2rem}
+
+footer{position:relative;z-index:1;background:var(--choc);color:#f3e5e9;text-align:center;padding:2.5rem 1rem;font-size:.92rem}
+footer .script{color:var(--pink)}
+footer a{color:var(--pink)}
+
+@media(max-width:900px){
+ .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--white);padding:1rem;gap:.2rem;box-shadow:0 12px 24px rgba(93,64,55,.1);transform:translateY(-10px);opacity:0;visibility:hidden;transition:.3s}
+ .links.open{transform:none;opacity:1;visibility:visible}
+ .links button{width:100%;text-align:left;padding:.8rem 1rem}
+ .burger{display:block}
+ .hero,.story{grid-template-columns:1fr}.hero{min-height:auto;text-align:center}.hero p{margin-inline:auto}.btns{justify-content:center}
+ .hero-art{max-width:380px;margin:auto}.hero-chip{left:0}
+ .grid3,.steps,.info,.gallery{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}
+ .steps{row-gap:3.5rem}
+}
+@media(max-width:600px){
+ .grid3,.grid2,.steps,.info,.gallery,.form .row{grid-template-columns:1fr}
+ section{padding:3.5rem 1rem}.flora svg{width:140px;height:140px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Floral edge decoration (inline SVG, low opacity) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="bloom"><g fill="#F48FB1"><ellipse cx="0" cy="-11" rx="7" ry="11"/><ellipse cx="0" cy="-11" rx="7" ry="11" transform="rotate(72)"/><ellipse cx="0" cy="-11" rx="7" ry="11" transform="rotate(144)"/><ellipse cx="0" cy="-11" rx="7" ry="11" transform="rotate(216)"/><ellipse cx="0" cy="-11" rx="7" ry="11" transform="rotate(288)"/></g><circle r="5" fill="#FFF5F7"/><circle r="2.5" fill="#E2709A"/></g>
+  <path id="petal" d="M0 0C6-8 16-8 18 0C16 8 6 8 0 0Z" fill="#F8BBD0"/>
+ </defs>
+</svg>
+<div class="flora" aria-hidden="true">
+ <svg class="f-tl" viewBox="0 0 220 220"><path d="M10 200C40 140 80 90 160 40" stroke="#E2709A" stroke-width="2" fill="none"/><use href="#bloom" transform="translate(60 120) scale(1.4)"/><use href="#bloom" transform="translate(130 60) scale(1)"/><use href="#bloom" transform="translate(30 60) scale(.7)"/><use href="#petal" transform="translate(170 110) rotate(30)"/><use href="#petal" transform="translate(95 170) rotate(-40)"/><use href="#petal" transform="translate(180 30) rotate(70)"/></svg>
+ <svg class="f-tr" viewBox="0 0 220 220"><path d="M10 200C40 140 80 90 160 40" stroke="#E2709A" stroke-width="2" fill="none"/><use href="#bloom" transform="translate(60 120) scale(1.2)"/><use href="#bloom" transform="translate(140 50) scale(.8)"/><use href="#petal" transform="translate(150 120) rotate(20)"/><use href="#petal" transform="translate(40 40) rotate(-20)"/></svg>
+ <svg class="f-bl" viewBox="0 0 220 220"><use href="#bloom" transform="translate(70 100) scale(1.3)"/><use href="#bloom" transform="translate(140 60) scale(.8)"/><use href="#petal" transform="translate(160 140) rotate(50)"/><use href="#petal" transform="translate(30 170) rotate(-30)"/></svg>
+ <svg class="f-br" viewBox="0 0 220 220"><use href="#bloom" transform="translate(70 100) scale(1.3)"/><use href="#bloom" transform="translate(150 40) scale(.9)"/><use href="#petal" transform="translate(120 150) rotate(10)"/></svg>
+ <svg class="f-ml" viewBox="0 0 220 220"><use href="#bloom" transform="translate(110 110) scale(1.5)"/><use href="#petal" transform="translate(160 40) rotate(40)"/></svg>
+ <svg class="f-mr" viewBox="0 0 220 220"><use href="#bloom" transform="translate(110 110) scale(1.2)"/><use href="#petal" transform="translate(50 180) rotate(-60)"/></svg>
+</div>
+
+<header>
+ <nav class="nav" aria-label="Main">
+  <button class="logo" data-go="home" aria-label="Mini Cakes home"><b>Mini</b><small>CAKES</small></button>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span></button>
+  <ul class="links" id="links">
+   <li><button data-go="home">Home</button></li>
+   <li><button data-go="menu">Menu</button></li>
+   <li><button data-go="custom">Custom Cakes</button></li>
+   <li><button data-go="gallery">Gallery</button></li>
+   <li><button data-go="story">Our Story</button></li>
+   <li><button data-go="contact">Order & Contact</button></li>
+  </ul>
+ </nav>
+</header>
+
+<main>
+<!-- ================= PAGE 1: HOME ================= -->
+<div class="page" id="home">
+ <section>
+  <div class="hero">
+   <div>
+    <p class="script">Sweet hello from Sacramento</p>
+    <h1>Handcrafted Cakes & Sweet Treats in Sacramento</h1>
+    <p>Custom celebration cakes, gourmet cupcakes and little bites of joy, baked fresh to order for Sacramento and Elk Grove.</p>
+    <div class="btns">
+     <a class="btn btn-fill" href="https://shop.bakesy.app/b/mini-cakes-1" target="_blank" rel="noopener">Order on Bakesy</a>
+     <button class="btn btn-line" data-go="custom">Custom Cake Inquiry</button>
+    </div>
+   </div>
+   <div class="hero-wrap">
+    <div class="hero-art">
+     <!-- PASTE HERO PHOTO URL HERE (e.g. your Birthday Drip Cake) -->
+     <img src="https://placehold.co/800x800/FCE4EC/E2709A?text=Your+Hero+Cake+Photo" alt="Chocolate drip birthday cake with peanut butter swirls">
+    </div>
+    <div class="hero-chip">🧁 Baked fresh, never frozen</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="white">
+  <div class="wrap center">
+   <p class="script">Most loved</p>
+   <h2>Featured favorites</h2>
+   <p class="lead">Three treats our neighbors order again and again.</p>
+   <div class="grid3" style="text-align:left">
+    <!-- PASTE PHOTO URLS in the three img tags below -->
+    <article class="fav"><img src="https://placehold.co/600x450/FFF5F7/F48FB1?text=Celebration+Cake" alt="Custom celebration cake"><div><h3>Custom Celebration Cakes</h3><p>Layered, frosted and finished by hand for the moments worth a candle.</p></div></article>
+    <article class="fav"><img src="https://placehold.co/600x450/FFF5F7/F48FB1?text=Gourmet+Cupcakes" alt="Assorted gourmet cupcakes"><div><h3>Gourmet Cupcakes</h3><p>Big flavor in a little wrapper, piled high with silky buttercream.</p></div></article>
+    <article class="fav"><img src="https://placehold.co/600x450/FFF5F7/F48FB1?text=Cinnamon+Rolls" alt="Cinnamon rolls and cake pops"><div><h3>Cinnamon Rolls & Cake Pops</h3><p>Soft, gooey swirls and bite-size pops made for sharing (or not).</p></div></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="love">
+  <div class="wrap">
+   <h2 class="center" style="margin-bottom:2rem">Customer love</h2>
+   <!-- Replace with real customer reviews -->
+   <div class="grid2">
+    <blockquote>“The German chocolate cake tasted like my grandma’s. Everyone at the party asked where it came from.”<cite>Tasha R., Elk Grove</cite></blockquote>
+    <blockquote>“Our logo cupcakes were a total hit at the shop event. Beautiful, fresh and right on time.”<cite>Marcus J., Sacramento</cite></blockquote>
+   </div>
+   <div class="badge"><span>✓ Licensed Micro Bakery · Sacramento County</span></div>
+  </div>
+ </section>
+</div>
+
+<!-- ================= PAGE 2: MENU ================= -->
+<div class="page" id="menu">
+ <section>
+  <div class="wrap">
+   <div class="center"><p class="script">Fresh from our oven</p><h2>Menu & pricing guide</h2>
+   <p class="lead">Everything is baked to order in small batches. Current prices and available dates live on our Bakesy shop.</p></div>
+   <div class="grid2">
+    <article class="menu-card"><div class="ico">🎂</div><h3>Custom Celebration Cakes</h3>
+     <p>Moist, tender layers wrapped in buttercream and finished with drips, swirls and toppers. Our German chocolate is loaded with coconut-pecan filling, and our birthday drip cakes are pure party.</p>
+     <span class="tag">German Chocolate</span><span class="tag">Birthday Drip</span><span class="tag">Red Velvet</span><span class="tag">Vanilla Bean</span>
+     <p class="price">Sizes 6" to 10" and tiered · See Bakesy for pricing</p></article>
+    <article class="menu-card"><div class="ico">🧁</div><h3>Gourmet Cupcakes</h3>
+     <p>Bakery-style cupcakes with generous piped frosting and fun finishes. Grab a 6-pack for the house or a dozen for the office.</p>
+     <span class="tag">Chocolate Fudge</span><span class="tag">Strawberry</span><span class="tag">Cookies & Cream</span><span class="tag">Lemon</span>
+     <p class="price">6-packs and dozens · See Bakesy for pricing</p></article>
+    <article class="menu-card"><div class="ico">🍥</div><h3>Cinnamon Rolls & Cake Pops</h3>
+     <p>Pillowy cinnamon rolls glazed while warm, plus dipped cake pops and chocolate-covered bites with buttercream blossoms. Perfect for brunch, gifts and dessert tables.</p>
+     <span class="tag">Classic Glaze</span><span class="tag">Cream Cheese Icing</span><span class="tag">Floral Cake Pops</span>
+     <p class="price">Sold by the half-dozen and dozen</p></article>
+    <article class="menu-card"><div class="ico">🏷️</div><h3>Event & Custom Logo Cupcakes</h3>
+     <p>Your logo, team or theme printed on edible toppers and set on fresh cupcakes. Made for grand openings, game days and brand events.</p>
+     <span class="tag">Edible Logo Toppers</span><span class="tag">Team Colors</span><span class="tag">Bulk Orders</span>
+     <p class="price">Minimums apply · Inquire for a quote</p></article>
+   </div>
+   <div class="info">
+    <div><h3>🚗 DoorDash Delivery</h3><p>Order through DoorDash for delivery across Sacramento and Elk Grove.</p></div>
+    <div><h3>🏡 Porch Pickup</h3><p>Pick up at your scheduled time from our porch in Sacramento, CA 95823.</p></div>
+    <div><h3>📅 Order Ahead</h3><p>Book on Bakesy so we can bake your order fresh for your date.</p></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- ================= PAGE 3: CUSTOM CAKES ================= -->
+<div class="page" id="custom">
+ <section>
+  <div class="wrap">
+   <div class="center"><p class="script">Made just for you</p><h2>Custom cakes & events</h2>
+   <p class="lead">Tell us about your celebration and we will design a cake that looks like the party and tastes even better.</p></div>
+   <div class="steps" style="margin-top:4rem">
+    <div class="step"><h3>Choose flavor & size</h3><p>Pick your cake, filling and frosting, plus how many guests you are serving.</p></div>
+    <div class="step"><h3>Share your theme</h3><p>Send colors, inspiration photos, names and any message you want on top.</p></div>
+    <div class="step"><h3>Pickup or delivery</h3><p>Choose porch pickup in Sacramento or delivery to your event.</p></div>
+   </div>
+   <div class="center" style="margin:3rem 0 3.5rem">
+    <h3>We bake for</h3>
+    <span class="tag">🎉 Birthdays</span><span class="tag">💍 Weddings</span><span class="tag">🍼 Baby Showers</span><span class="tag">🏢 Corporate Logo Events</span><span class="tag">🎓 Graduations</span><span class="tag">🏈 Game Days</span>
+   </div>
+   <form class="form" id="inquiry">
+    <h2 class="center">Custom cake inquiry</h2>
+    <p class="center">Fill this out and your email app will open with everything ready to send.</p>
+    <div class="row">
+     <div><label for="n">Your name</label><input id="n" required></div>
+     <div><label for="e">Email or phone</label><input id="e" required></div>
+    </div>
+    <div class="row">
+     <div><label for="d">Event date</label><input id="d" type="date" required></div>
+     <div><label for="o">Occasion</label><select id="o"><option>Birthday</option><option>Wedding</option><option>Baby Shower</option><option>Corporate Logo Event</option><option>Other</option></select></div>
+    </div>
+    <div class="row">
+     <div><label for="t">Treat</label><select id="t"><option>Custom Celebration Cake</option><option>Gourmet Cupcakes</option><option>Logo Cupcakes</option><option>Cake Pops</option><option>Dessert Table Mix</option></select></div>
+     <div><label for="g">Guests / quantity</label><input id="g" placeholder="e.g. 25 guests"></div>
+    </div>
+    <label for="m">Flavors, colors & theme</label>
+    <textarea id="m" placeholder="German chocolate with gold drip, pink and white flowers…"></textarea>
+    <div class="center" style="margin-top:1.4rem"><button class="btn btn-fill" type="submit">Send inquiry by email</button></div>
+    <p class="note center" id="formNote" role="status"></p>
+   </form>
+  </div>
+ </section>
+</div>
+
+<!-- ================= PAGE 4: GALLERY ================= -->
+<div class="page" id="gallery">
+ <section>
+  <div class="wrap">
+   <div class="center"><p class="script">Sweet moments</p><h2>Gallery</h2>
+   <p class="lead">A peek at recent bakes. Follow <a href="https://instagram.com/minicakecafe" target="_blank" rel="noopener">@minicakecafe</a> for fresh drops.</p></div>
+   <div class="gallery">
+    <!-- PHOTO 1: paste your German Chocolate Cake image URL in src -->
+    <figure class="gal"><img src="https://placehold.co/700x700/FCE4EC/5D4037?text=German+Chocolate+Cake" alt="German chocolate cake with coconut pecan topping"><figcaption><b>German Chocolate Cake</b>Coconut, pecans, and chocolate rosettes</figcaption></figure>
+    <!-- PHOTO 2: Birthday Drip Cake -->
+    <figure class="gal"><img src="https://placehold.co/700x700/FCE4EC/5D4037?text=Birthday+Drip+Cake" alt="Birthday drip cake with gold topper"><figcaption><b>Birthday Drip Cake</b>Ganache drip and a gold topper</figcaption></figure>
+    <!-- PHOTO 3: Floral Chocolate Treats -->
+    <figure class="gal"><img src="https://placehold.co/700x700/FCE4EC/5D4037?text=Floral+Chocolate+Treats" alt="Chocolate treats with pink buttercream flowers"><figcaption><b>Floral Chocolate Treats</b>Blush blossoms on rich chocolate</figcaption></figure>
+    <!-- PHOTO 4: 6-Pack Cupcakes -->
+    <figure class="gal"><img src="https://placehold.co/700x700/FCE4EC/5D4037?text=6-Pack+Cupcakes" alt="Six assorted cupcakes in a clear box"><figcaption><b>6-Pack Cupcakes</b>Mix, match, and share</figcaption></figure>
+    <!-- PHOTO 5: Custom Logo Cupcakes -->
+    <figure class="gal"><img src="https://placehold.co/700x700/FCE4EC/5D4037?text=Logo+Cupcakes" alt="Cupcakes with edible business logo toppers"><figcaption><b>Custom Logo Cupcakes</b>Your brand, deliciously printed</figcaption></figure>
+    <!-- PHOTO 6: Pop-Up Booth -->
+    <figure class="gal"><img src="https://placehold.co/700x700/FCE4EC/5D4037?text=Pop-Up+Booth" alt="Mini Cakes pop-up booth at a community event"><figcaption><b>Pop-Up Booth</b>Meet us at local events</figcaption></figure>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- ================= PAGE 5: OUR STORY ================= -->
+<div class="page" id="story">
+ <section>
+  <div class="wrap story">
+   <!-- PASTE A PHOTO OF CHEF STEPH HERE -->
+   <img src="https://placehold.co/600x760/FCE4EC/5D4037?text=Chef+Steph+Carter" alt="Chef Steph Carter">
+   <div>
+    <p class="script">Hi, I’m Steph</p>
+    <h2>Baked with heart in Sacramento</h2>
+    <p>Mini Cakes started in my kitchen with a simple idea: everyone deserves a cake that feels made just for them. Every order is mixed, baked and decorated by me, Chef Steph Carter, one celebration at a time.</p>
+    <p>What began as treats for friends and family grew into a licensed micro bakery serving Sacramento and Elk Grove. You will find us at pop-ups, local shops, game-day parties and kitchen tables across the city.</p>
+    <p>When you order from Mini Cakes, you are supporting a small, local business and a neighbor who loves to see you smile. Come say hi on Instagram at <a href="https://instagram.com/chefstephcarter" target="_blank" rel="noopener">@chefstephcarter</a>.</p>
+   </div>
+  </div>
+ </section>
+ <section class="white">
+  <div class="wrap center">
+   <h2>What we stand for</h2>
+   <p class="lead">Three promises in every box.</p>
+   <div class="grid3">
+    <div class="val"><div class="ico">⏰</div><h3>Baked fresh to order</h3><p>Nothing sits on a shelf. Your treats are baked for your date.</p></div>
+    <div class="val"><div class="ico">🌾</div><h3>Quality ingredients</h3><p>Real butter, real chocolate, and flavors you can taste.</p></div>
+    <div class="val"><div class="ico">💗</div><h3>Made with love</h3><p>Every swirl is piped by hand with care for your moment.</p></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- ================= PAGE 6: ORDER & CONTACT ================= -->
+<div class="page" id="contact">
+ <section>
+  <div class="wrap">
+   <div class="center"><p class="script">Let’s get baking</p><h2>Order & contact</h2>
+   <p class="lead">Choose the way that works for you. We reply to messages within one business day.</p></div>
+   <div class="grid4">
+    <a class="act" href="https://shop.bakesy.app/b/mini-cakes-1" target="_blank" rel="noopener"><div class="ico">🛍️</div><h3>Bakesy Store</h3><small>Order online & pick a date</small></a>
+    <!-- Replace with your exact DoorDash store link -->
+    <a class="act" href="https://www.doordash.com" target="_blank" rel="noopener"><div class="ico">🚗</div><h3>DoorDash</h3><small>Delivery in Sacramento & Elk Grove</small></a>
+    <a class="act" href="https://ig.me/m/minicakecafe" target="_blank" rel="noopener"><div class="ico">📸</div><h3>Instagram DM</h3><small>@minicakecafe</small></a>
+    <a class="act" href="mailto:minicakecafe@gmail.com"><div class="ico">✉️</div><h3>Email</h3><small>minicakecafe@gmail.com</small></a>
+   </div>
+   <div class="info" style="grid-template-columns:1fr;text-align:center">
+    <div><h3>🏡 Porch pickup · Sacramento, CA 95823</h3><p>Exact pickup address and time are sent with your order confirmation.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="white">
+  <div class="faq">
+   <h2 class="center" style="margin-bottom:1.6rem">Quick questions</h2>
+   <div class="q"><button aria-expanded="false">How far in advance should I order?</button><div class="a"><p>Cupcakes and treats need at least 3–5 days. Custom cakes and event orders are best booked 1–2 weeks ahead, and wedding or large logo orders 3+ weeks ahead. Last-minute? Message us and we will check our schedule.</p></div></div>
+   <div class="q"><button aria-expanded="false">Can I request a flavor that isn’t on the menu?</button><div class="a"><p>Yes! Tell us your dream flavor in the custom inquiry form or by DM, and Chef Steph will let you know what is possible.</p></div></div>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer>
+ <p class="script">Mini Cakes Sacramento</p>
+ <p>Licensed micro bakery · Sacramento & Elk Grove, CA · <a href="mailto:minicakecafe@gmail.com">minicakecafe@gmail.com</a> · <a href="https://instagram.com/minicakecafe" target="_blank" rel="noopener">@minicakecafe</a></p>
+ <p style="margin-top:.5rem;opacity:.7">© <span id="yr"></span> Mini Cakes. Baked with love.</p>
+</footer>
+
+<script>
+(function(){
+ const pages=[...document.querySelectorAll('.page')];
+ const navBtns=[...document.querySelectorAll('.links [data-go]')];
+ const links=document.getElementById('links');
+ const burger=document.querySelector('.burger');
+ let current=null;
+
+ function go(id,push=true){
+  const next=document.getElementById(id)||document.getElementById('home');
+  if(current===next) return closeMenu();
+  const show=()=>{
+   next.classList.add('show');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>next.classList.add('in')));
+   window.scrollTo({top:0,behavior:'auto'});
+   current=next;
+  };
+  if(current){
+   current.classList.remove('in');
+   const old=current;
+   setTimeout(()=>{old.classList.remove('show');show();},300);
+  } else show();
+  navBtns.forEach(b=>b.classList.toggle('active',b.dataset.go===next.id));
+  if(push) history.replaceState(null,'','#'+next.id);
+  closeMenu();
+ }
+ function closeMenu(){links.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go]');
+  if(t){e.preventDefault();go(t.dataset.go);}
+ });
+ burger.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open);
+ });
+ window.addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+ go(location.hash.slice(1)||'home',false);
+
+ // FAQ accordion
+ document.querySelectorAll('.q button').forEach(b=>{
+  b.addEventListener('click',()=>{
+   const a=b.nextElementSibling,open=b.getAttribute('aria-expanded')==='true';
+   b.setAttribute('aria-expanded',!open);
+   a.style.maxHeight=open?'0':a.scrollHeight+'px';
+  });
+ });
+
+ // Inquiry form -> email draft
+ document.getElementById('inquiry').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const subject='Custom Cake Inquiry: '+v('o')+' on '+v('d');
+  const body=['Hi Chef Steph!','','Name: '+v('n'),'Contact: '+v('e'),'Event date: '+v('d'),'Occasion: '+v('o'),'Treat: '+v('t'),'Guests / quantity: '+(v('g')||'—'),'','Flavors, colors & theme:',v('m')||'—','','Thank you!'].join('\n');
+  location.href='mailto:minicakecafe@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  document.getElementById('formNote').textContent='Your email app is opening with your inquiry. Just press send!';
+ });
+
+ document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
