@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Cakes Sacramento (@minicakecafe) | Custom Cakes, Cupcakes & Treats</title>
+  <meta name="description" content="Mini Cakes Sacramento by Chef Steph Carter — Licensed Micro Bakery in Sacramento County (95823). Handcrafted custom celebration cakes, gourmet cupcakes, cake pops, mini pies & porch pickup." />
+  <meta name="keywords" content="Sacramento custom cakes, Mini Cakes Sacramento, minicakecafe, Elk Grove cupcakes, 95823 cottage bakery, Chef Steph Carter, Sacramento cake pops" />
+  <meta property="og:title" content="Mini Cakes Sacramento | Handcrafted Custom Cakes & Cupcakes" />
+  <meta property="og:description" content="Licensed Micro Bakery in Sacramento, CA (95823). Order custom celebration cakes, gourmet cupcakes, cake pops & seasonal treats." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧁</text></svg>" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink: #F48FB1;
+      --pink-deep: #D85A87;
+      --blossom: #FCE4EC;
+      --cream: #FFF9FB;
+      --card: #FFFFFF;
+      --brown: #4E342E;
+      --brown-soft: #6D4C41;
+      --border: #F8BBD0;
+      --shadow: 0 10px 28px rgba(78, 52, 46, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream);
+      color: var(--brown);
+      line-height: 1.6;
+      padding-bottom: 76px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Cherry Blossom / Tiny Floral Background Accents */
+    .floral-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floral-bg svg {
+      position: absolute;
+      opacity: 0.22;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 249, 251, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .brand-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blossom), #F8BBD0);
+      border: 2px solid var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-text span {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      color: var(--pink-deep);
+    }
+    .brand-text small {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown-soft);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--brown);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--blossom);
+      color: var(--pink-deep);
+    }
+    .nav-order-btn {
+      background: var(--pink-deep);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 12px rgba(216, 90, 135, 0.28);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--blossom);
+      border: 1.5px solid var(--pink);
+      color: var(--brown);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Page Switching */
+    .page-section {
+      display: none;
+      padding: 28px 0 44px;
+      animation: fadeIn 0.28s ease;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Photo Slot Frame + Graceful Fallback */
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(135deg, #FCE4EC 0%, #FFF3E0 100%);
+      border: 2px dashed var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--brown-soft);
+    }
+    .photo-fallback .emoji { font-size: 2.2rem; margin-bottom: 6px; }
+    .photo-fallback .slot-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--pink-deep);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--pink-deep);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(216, 90, 135, 0.3);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--brown);
+      border-color: var(--pink);
+    }
+    .btn-soft {
+      background: var(--blossom);
+      color: var(--pink-deep);
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blossom);
+      color: var(--pink-deep);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero-copy h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      margin-bottom: 12px;
+    }
+    .hero-copy p {
+      color: var(--brown-soft);
+      font-size: 1.02rem;
+    }
+    .hero-photo { height: 340px; }
+
+    /* Trust Bar */
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .trust-item {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(78, 52, 46, 0.04);
+    }
+    .trust-item span {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 2px;
+    }
+
+    /* Section Headings & Cards */
+    .sec-head {
+      margin: 34px 0 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+    .sec-head p { color: var(--brown-soft); font-size: 0.95rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-img { height: 210px; margin-bottom: 14px; }
+    .price-badge {
+      display: inline-block;
+      background: var(--blossom);
+      color: var(--pink-deep);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 8px 0;
+    }
+    .flavor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .flavor-tags span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--brown-soft);
+    }
+
+    /* Seasonal Highlights Strip */
+    .seasonal-box {
+      background: linear-gradient(135deg, #FCE4EC, #FFF5F7);
+      border: 1.5px solid var(--pink);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    /* Real Reviews Layout (Honest Links + Ready Slots) */
+    .review-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .stars { color: #F59E0B; letter-spacing: 2px; font-size: 1rem; margin-bottom: 6px; }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-weight: 800; font-size: 0.88rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--brown);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--pink-deep);
+      background: #fff;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details p {
+      margin-top: 10px;
+      color: var(--brown-soft);
+      font-size: 0.93rem;
+    }
+
+    /* Brown Footer */
+    footer {
+      background: var(--brown);
+      color: #FCE4EC;
+      padding: 34px 0 42px;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 22px;
+    }
+    footer h3 { color: #fff; margin-bottom: 8px; font-size: 1.2rem; }
+    footer p, footer li { font-size: 0.9rem; color: #F8BBD0; list-style: none; margin-bottom: 6px; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+
+    /* Sticky Mobile Order / DM Bar */
+    .sticky-mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--border);
+      padding: 10px 14px;
+      gap: 10px;
+    }
+    .sticky-mobile-bar a, .sticky-mobile-bar button {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .trust-bar { grid-template-columns: repeat(2, 1fr); }
+      .hero-photo { height: 260px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 0 14px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-wrap { flex-wrap: wrap; }
+      .nav-btn { text-align: left; padding: 10px 14px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .sticky-mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft Cherry Blossom Floral Corner Accents -->
+  <div class="floral-bg" aria-hidden="true">
+    <svg width="160" height="160" viewBox="0 0 100 100" style="top:70px; left:-25px;">
+      <circle cx="50" cy="30" r="16" fill="#F48FB1"/>
+      <circle cx="70" cy="46" r="16" fill="#F8BBD0"/>
+      <circle cx="62" cy="70" r="16" fill="#F48FB1"/>
+      <circle cx="38" cy="70" r="16" fill="#F8BBD0"/>
+      <circle cx="30" cy="46" r="16" fill="#F48FB1"/>
+      <circle cx="50" cy="52" r="8" fill="#FFE082"/>
+    </svg>
+    <svg width="150" height="150" viewBox="0 0 100 100" style="bottom:85px; right:-20px;">
+      <circle cx="50" cy="30" r="16" fill="#F8BBD0"/>
+      <circle cx="70" cy="46" r="16" fill="#F48FB1"/>
+      <circle cx="62" cy="70" r="16" fill="#F8BBD0"/>
+      <circle cx="38" cy="70" r="16" fill="#F48FB1"/>
+      <circle cx="30" cy="46" r="16" fill="#F8BBD0"/>
+      <circle cx="50" cy="52" r="8" fill="#FFE082"/>
+    </svg>
+  </div>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" onclick="showPage('home')">
+        <div class="brand-logo-box">
+          <img src="images/logo.png" alt="Mini Cakes Sacramento logo" onerror="this.style.display='none'" />
+          <span aria-hidden="true">🧁</span>
+        </div>
+        <div class="brand-text">
+          <span>Mini Cakes</span>
+          <small>Sacramento • @minicakecafe</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" type="button" onclick="toggleNav()" aria-label="Toggle Menu">☰ Menu</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <button class="nav-btn active" data-page="home" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" data-page="menu" onclick="showPage('menu')">Menu</button>
+        <button class="nav-btn" data-page="custom" onclick="showPage('custom')">Custom Cakes</button>
+        <button class="nav-btn" data-page="gallery" onclick="showPage('gallery')">Gallery</button>
+        <button class="nav-btn" data-page="story" onclick="showPage('story')">Our Story</button>
+        <button class="nav-btn" data-page="contact" onclick="showPage('contact')">Order &amp; Contact</button>
+        <a class="nav-order-btn" href="https://bakesy.app" target="_blank" rel="noopener">Order on Bakesy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="pill-tag">🌸 Licensed Micro Bakery • Sacramento County</div>
+          <h1>Handcrafted Custom Cakes &amp; Sweet Treats in Sacramento</h1>
+          <p>Baked fresh to order by <strong>Chef Steph Carter (@chefstephcarter)</strong>. From tiered celebration cakes and gourmet cupcakes to custom logo treats and cake pops, available for local porch pickup (95823) and DoorDash delivery.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://bakesy.app" target="_blank" rel="noopener">🧁 Order on Bakesy</a>
+            <button class="btn btn-secondary" type="button" onclick="showPage('custom')">✨ Request Custom Cake</button>
+          </div>
+        </div>
+
+        <div class="photo-slot hero-photo">
+          <img src="images/hero-cake.jpg" alt="Custom celebration cake by Mini Cakes Sacramento" onerror="this.style.display='none'" />
+          <div class="photo-fallback">
+            <span class="emoji">🎂</span>
+            <span class="slot-label">Owner photo here: images/hero-cake.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="trust-bar">
+        <div class="trust-item"><span>✅</span>Licensed Micro Bakery<br><small>Sacramento County</small></div>
+        <div class="trust-item"><span>📍</span>Porch Pickup 95823<br><small>&amp; Local Delivery</small></div>
+        <div class="trust-item"><span>🍰</span>Baked Fresh to Order<br><small>Homemade Quality</small></div>
+        <div class="trust-item"><span>💌</span>Fast Response<br><small>Within 1 Business Day</small></div>
+      </div>
+
+      <!-- Best Products Preview -->
+      <div class="sec-head">
+        <div>
+          <h2>Bakery Favorites</h2>
+          <p>Small-batch desserts crafted for birthdays, weddings, pop-ups, and everyday cravings.</p>
+        </div>
+        <button class="btn btn-soft" type="button" onclick="showPage('menu')">View Full Menu →</button>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/custom-cake.jpg" alt="Custom celebration cakes Sacramento" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🎂</span><span class="slot-label">images/custom-cake.jpg</span></div>
+            </div>
+            <h3>Custom Celebration Cakes</h3>
+            <span class="price-badge">From $-- (Custom Quote)</span>
+            <p>Tiered floral wedding cakes, birthday drip cakes, and heart-shaped mini cakes.</p>
+          </div>
+          <div class="btn-row"><button class="btn btn-soft" type="button" onclick="showPage('custom')">Inquire Now</button></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/cupcakes.jpg" alt="Gourmet cupcakes Sacramento" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🧁</span><span class="slot-label">images/cupcakes.jpg</span></div>
+            </div>
+            <h3>Gourmet Cupcakes</h3>
+            <span class="price-badge">$4 – $4.50 each • $24 / ½ Dozen</span>
+            <p>Chocolate Indulgence, Strawberry Crunch, Peach Cobbler, Vanilla Sprinkle &amp; Cookie Butter.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn-soft" href="https://bakesy.app" target="_blank" rel="noopener">Order Box</a></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/cinnamon-rolls.jpg" alt="Homemade cinnamon rolls Sacramento" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🍥</span><span class="slot-label">images/cinnamon-rolls.jpg</span></div>
+            </div>
+            <h3>Cinnamon Rolls</h3>
+            <span class="price-badge">From $-- / Pack</span>
+            <p>Soft, gooey homemade cinnamon rolls baked in small weekend batches with rich glaze.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn-soft" href="https://bakesy.app" target="_blank" rel="noopener">Check Drops</a></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/specialty.jpg" alt="Cake pops and custom logo cupcakes" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🍭</span><span class="slot-label">images/specialty.jpg</span></div>
+            </div>
+            <h3>Cake Pops &amp; Logo Treats</h3>
+            <span class="price-badge">From $-- • Mini Pies $7–$8</span>
+            <p>Custom-dipped gold &amp; pastel cake pops, mini loaf cakes ($8), and branded event cupcakes.</p>
+          </div>
+          <div class="btn-row"><button class="btn btn-soft" type="button" onclick="showPage('menu')">See Treats</button></div>
+        </article>
+      </div>
+
+      <!-- Community & Reviews Section (Zero Invented Reviews) -->
+      <div class="sec-head">
+        <div>
+          <h2>Sacramento Community Love</h2>
+          <p>Read verified customer feedback and event highlights directly on our Instagram and Facebook pages.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <h3>Instagram Highlights (@minicakecafe)</h3>
+          <p>See tagged birthday parties, wedding cake setups, and customer feedback shared across Sacramento &amp; Elk Grove.</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="https://instagram.com" target="_blank" rel="noopener">View on Instagram</a>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <h3>Facebook Community Reviews</h3>
+          <p>Check out recommendations, seasonal holiday menus, and pop-up booth updates on our official Facebook page.</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="https://www.facebook.com/share/1FjnuBSTVi/" target="_blank" rel="noopener">View on Facebook</a>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">🧁</div>
+          <h3>Ordered From Us Recently?</h3>
+          <p>Tag <strong>@minicakecafe</strong> or send us your event photos—we love featuring our Sacramento customers!</p>
+          <div class="btn-row">
+            <a class="btn btn-soft" href="https://ig.me" target="_blank" rel="noopener">DM Your Photo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: MENU ==================== -->
+    <section id="page-menu" class="page-section">
+      <div class="sec-head">
+        <div>
+          <h1>Bakery Menu &amp; Pricing Guide</h1>
+          <p>All items are baked fresh to order in our licensed Sacramento County cottage kitchen (95823).</p>
+        </div>
+        <a class="btn btn-primary" href="https://bakesy.app" target="_blank" rel="noopener">Order Online on Bakesy</a>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/custom-cake.jpg" alt="Custom celebration cakes" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🎂</span><span class="slot-label">images/custom-cake.jpg</span></div>
+            </div>
+            <h3>1. Custom Celebration Cakes</h3>
+            <span class="price-badge">From $-- (Quoted by Size &amp; Design)</span>
+            <p>Custom tiered cakes, floral buttercream cakes, drip birthday cakes, and mini celebration cakes tailored to your theme.</p>
+            <div class="flavor-tags">
+              <span>German Chocolate</span>
+              <span>Red Velvet</span>
+              <span>Chocolate Indulgence</span>
+              <span>Heart Mini Cakes (2 for $10)</span>
+              <span>Mini Loaf Cakes ($8)</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" onclick="showPage('custom')">Request Custom Quote</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/cupcakes.jpg" alt="Gourmet cupcakes menu" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🧁</span><span class="slot-label">images/cupcakes.jpg</span></div>
+            </div>
+            <h3>2. Gourmet Cupcakes</h3>
+            <span class="price-badge">$4 – $4.50 each • $24 / Half-Dozen</span>
+            <p>Fluffy, scratch-baked cupcakes topped with signature swirls, cookie crumbles, and seasonal fillings.</p>
+            <div class="flavor-tags">
+              <span>Chocolate Indulgence</span>
+              <span>Vanilla Sprinkle</span>
+              <span>Strawberry Crunch</span>
+              <span>Peach Cobbler</span>
+              <span>Salted Caramel</span>
+              <span>Cookie Butter</span>
+              <span>Strawberry Shortcake</span>
+              <span>Chocolate Kahlua</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://bakesy.app" target="_blank" rel="noopener">Order Cupcakes</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/cinnamon-rolls.jpg" alt="Fresh baked cinnamon rolls" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🍥</span><span class="slot-label">images/cinnamon-rolls.jpg</span></div>
+            </div>
+            <h3>3. Homemade Cinnamon Rolls</h3>
+            <span class="price-badge">From $-- (Small-Batch Drops)</span>
+            <p>Warm, pillowy cinnamon rolls swirled with brown sugar and cinnamon, finished with sweet vanilla glaze.</p>
+            <div class="flavor-tags">
+              <span>Classic Glazed</span>
+              <span>Weekend Porch Pickup</span>
+              <span>Pre-Order Boxes</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="https://ig.me" target="_blank" rel="noopener">DM for Next Batch</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot card-img">
+              <img src="images/specialty.jpg" alt="Specialty desserts, cake pops and logo cupcakes" onerror="this.style.display='none'" />
+              <div class="photo-fallback"><span class="emoji">🍭</span><span class="slot-label">images/specialty.jpg</span></div>
+            </div>
+            <h3>4. Specialty Desserts, Cake Pops &amp; Logo Cupcakes</h3>
+            <span class="price-badge">From $-- • 5" Mini Pies $7–$8 • Cookies $36/doz</span>
+            <p>Custom chocolate-dipped cake pops, corporate logo cupcakes, 5-inch mini pies, and scratch-baked cookies.</p>
+            <div class="flavor-tags">
+              <span>Custom Cake Pops</span>
+              <span>Corporate Logo Cupcakes</span>
+              <span>Sweet Potato Pie ($7)</span>
+              <span>Pecan Pie ($8)</span>
+              <span>Dutch Apple Pie ($7)</span>
+              <span>Chocolate Chip &amp; Pumpkin Crinkle Cookies</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="https://doordash.com" target="_blank" rel="noopener">Order on DoorDash</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="seasonal-box">
+        <h3>🍂🎄 Seasonal Holiday Drops</h3>
+        <p>We release limited-edition menus for Valentine's Day, Thanksgiving, and Christmas—featuring <strong>Sweet Potato-Pecan</strong>, <strong>Banana Puddin'</strong>, <strong>White Chocolate-Peppermint</strong>, and <strong>Hot Cocoa</strong> flavors. Follow <a href="https://instagram.com" target="_blank" rel="noopener"><strong>@minicakecafe</strong></a> for drop dates!</p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: CUSTOM CAKES ==================== -->
+    <section id="page-custom" class="page-section">
+      <div class="sec-head">
+        <div>
+          <h1>Custom Cakes &amp; Event Inquiry</h1>
+          <p>Tell Chef Steph about your celebration—we reply within 1 business day.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card">
+          <h3>Step 1: Pick Your Details</h3>
+          <p>Choose your event date, guest count, cake or cupcake flavors, and custom theme colors.</p>
+        </div>
+        <div class="card">
+          <h3>Step 2: Receive Your Quote</h3>
+          <p>Chef Steph reviews your inquiry and replies within 1 business day with pricing and availability.</p>
+        </div>
+        <div class="card">
+          <h3>Step 3: Pickup or Delivery</h3>
+          <p>Pick up smoothly from our Sacramento (95823) porch pickup location or arrange local delivery.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 6px;">Custom Cake Inquiry Form</h2>
+        <p style="color: var(--brown-soft); margin-bottom: 16px;">Submitting opens a pre-filled email directly to <strong>minicakecafe@gmail.com</strong>.</p>
+
+        <form id="inquiryForm" onsubmit="submitInquiry(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="custName">Your Name *</label>
+              <input id="custName" type="text" required placeholder="e.g., Maya Johnson" />
+            </div>
+            <div class="form-group">
+              <label for="custContact">Email or Phone Number *</label>
+              <input id="custContact" type="text" required placeholder="e.g., maya@email.com or (916) 555-0199" />
+            </div>
+            <div class="form-group">
+              <label for="eventDate">Event Date *</label>
+              <input id="eventDate" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="occasion">Occasion *</label>
+              <select id="occasion" required>
+                <option value="Birthday Celebration">Birthday Celebration</option>
+                <option value="Wedding / Bridal Shower">Wedding / Bridal Shower</option>
+                <option value="Baby Shower / Gender Reveal">Baby Shower / Gender Reveal</option>
+                <option value="Corporate / Custom Logo Cupcakes">Corporate / Custom Logo Cupcakes</option>
+                <option value="Cake Pops / Dessert Table">Cake Pops / Dessert Table</option>
+                <option value="Other Special Event">Other Special Event</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guests">Estimated Guest Count</label>
+              <input id="guests" type="text" placeholder="e.g., 25–30 guests or 2 dozen cupcakes" />
+            </div>
+            <div class="form-group">
+              <label for="flavor">Preferred Flavor(s)</label>
+              <input id="flavor" type="text" placeholder="e.g., Strawberry Crunch, German Chocolate, Red Velvet" />
+            </div>
+            <div class="form-group full">
+              <label for="notes">Theme, Colors &amp; Design Notes *</label>
+              <textarea id="notes" rows="4" required placeholder="Tell us your color palette, cake tiers, wording on cake, or porch pickup vs. delivery preference..."></textarea>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit">💌 Send Inquiry to minicakecafe@gmail.com</button>
+            <a class="btn btn-secondary" href="https://ig.me" target="_blank" rel="noopener">💬 Or Send via Instagram DM</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: GALLERY ==================== -->
+    <section id="page-gallery" class="page-section">
+      <div class="sec-head">
+        <div>
+          <h1>Sweet Moments Gallery</h1>
+          <p>Custom cakes, dipped cake pops, gourmet cupcakes, and Sacramento pop-up events.</p>
+        </div>
+        <a class="btn btn-soft" href="https://instagram.com" target="_blank" rel="noopener">More on @minicakecafe</a>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-1.jpg" alt="Gold and white three-tier floral wedding cake" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">🎂</span><span class="slot-label">images/gallery-1.jpg</span></div>
+          </div>
+          <h3>Gold &amp; White Floral Tier Cake</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Three-tier celebration cake with fresh white blooms and brushed gold finish.</p>
+        </div>
+
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-2.jpg" alt="Coral rose tiered celebration cake" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">🌸</span><span class="slot-label">images/gallery-2.jpg</span></div>
+          </div>
+          <h3>Cascading Coral Rose Cake</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Custom multi-tier cake adorned with handmade coral and peach roses.</p>
+        </div>
+
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-3.jpg" alt="Pastel pink shimmer cake pops" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">🍭</span><span class="slot-label">images/gallery-3.jpg</span></div>
+          </div>
+          <h3>Pastel Shimmer Cake Pops</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Hand-dipped pastel cake pops finished with pink drizzle and edible shimmer.</p>
+        </div>
+
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-4.jpg" alt="White and gold crown cake pops" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">👑</span><span class="slot-label">images/gallery-4.jpg</span></div>
+          </div>
+          <h3>Royal Gold Crown Cake Pops</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Custom party cake pops topped with edible gold crowns and sprinkles.</p>
+        </div>
+
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-5.jpg" alt="Assorted gourmet cupcakes box" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">🧁</span><span class="slot-label">images/gallery-5.jpg</span></div>
+          </div>
+          <h3>Assorted Gourmet Cupcakes</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Chocolate Indulgence, Strawberry Crunch, Vanilla Sprinkle &amp; Peach Cobbler.</p>
+        </div>
+
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-6.jpg" alt="German chocolate and birthday drip cakes" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">🍫</span><span class="slot-label">images/gallery-6.jpg</span></div>
+          </div>
+          <h3>Birthday Drip &amp; German Chocolate</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Rich homemade chocolate layers made to order for Sacramento birthdays.</p>
+        </div>
+
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-7.jpg" alt="Custom logo cupcakes for events" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">🎀</span><span class="slot-label">images/gallery-7.jpg</span></div>
+          </div>
+          <h3>Custom Branded Logo Cupcakes</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Edible custom toppers for business launches, school events, and parties.</p>
+        </div>
+
+        <div class="card">
+          <div class="photo-slot card-img">
+            <img src="images/gallery-8.jpg" alt="Mini Cakes Sacramento pop-up booth" onerror="this.style.display='none'" />
+            <div class="photo-fallback"><span class="emoji">🏪</span><span class="slot-label">images/gallery-8.jpg</span></div>
+          </div>
+          <h3>Sacramento Pop-Up Booths</h3>
+          <p style="font-size:0.88rem; color:var(--brown-soft);">Serving fresh cupcakes, mini pies, and treats at local community markets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: OUR STORY ==================== -->
+    <section id="page-story" class="page-section">
+      <div class="hero-grid">
+        <div class="photo-slot hero-photo">
+          <img src="images/steph.jpg" alt="Chef Steph Carter owner of Mini Cakes Sacramento" onerror="this.style.display='none'" />
+          <div class="photo-fallback">
+            <span class="emoji">👩‍🍳</span>
+            <span class="slot-label">Owner photo here: images/steph.jpg</span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <div class="pill-tag">🌸 Meet the Baker • @chefstephcarter</div>
+          <h1>Homemade With Heart in Sacramento</h1>
+          <p style="margin-bottom: 12px;">Hi! I'm <strong>Chef Steph Carter</strong>, founder of <strong>Mini Cakes (@minicakecafe)</strong>—a licensed micro bakery in Sacramento County (95823).</p>
+          <p style="margin-bottom: 12px;">What started as a passion for baking nostalgic, from-scratch flavors like Peach Cobbler, German Chocolate, and Strawberry Crunch grew into creating custom celebration cakes, gourmet cupcakes, and party cake pops for families and local events across Sacramento and Elk Grove.</p>
+          <p>Every order is baked fresh in small batches—never mass-produced—so your celebration tastes just as unforgettable as it looks.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://instagram.com" target="_blank" rel="noopener">Follow @chefstephcarter</a>
+            <button class="btn btn-secondary" type="button" onclick="showPage('custom')">Plan Your Cake</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: ORDER & CONTACT ==================== -->
+    <section id="page-contact" class="page-section">
+      <div class="sec-head">
+        <div>
+          <h1>Order &amp; Contact Mini Cakes</h1>
+          <p>Choose your favorite way to order—we respond to all inquiries within 1 business day.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card">
+          <h3>🧁 Order Menu Boxes on Bakesy</h3>
+          <p>Browse available cupcake boxes, mini pies, and seasonal drops for scheduled pickup.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://bakesy.app" target="_blank" rel="noopener">Open Bakesy Store</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🚗 Local Delivery via DoorDash</h3>
+          <p>Craving sweet treats delivered right to your door in Sacramento &amp; Elk Grove? Check our DoorDash storefront.</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="https://doordash.com" target="_blank" rel="noopener">Order on DoorDash</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>💌 Direct Message or Email</h3>
+          <p>Reach out for custom cake quotes, corporate logo orders, or event availability.</p>
+          <div class="btn-row">
+            <a class="btn btn-soft" href="https://ig.me" target="_blank" rel="noopener">Instagram DM</a>
+            <a class="btn btn-soft" href="mailto:minicakecafe@gmail.com">Email Us</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📍 Porch Pickup &amp; Service Area</h3>
+          <p style="margin-top:8px;"><strong>Pickup Location:</strong> Porch Pickup in Sacramento, CA <strong>95823</strong> (exact address shared upon order confirmation).</p>
+          <p style="margin-top:8px;"><strong>Delivery Areas:</strong> Sacramento, Elk Grove &amp; surrounding neighborhoods via DoorDash or scheduled event delivery.</p>
+          <p style="margin-top:8px;"><strong>Email:</strong> <a href="mailto:minicakecafe@gmail.com"><strong>minicakecafe@gmail.com</strong></a></p>
+          <p style="margin-top:8px;"><strong>Socials:</strong> <a href="https://instagram.com" target="_blank" rel="noopener">@minicakecafe</a> • <a href="https://www.facebook.com/share/1FjnuBSTVi/" target="_blank" rel="noopener">Facebook Page</a></p>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 10px;">Frequently Asked Questions</h3>
+          <details open>
+            <summary>How far in advance should I order a custom cake? <span>+</span></summary>
+            <p>We recommend booking custom celebration cakes and logo cupcakes at least 1–2 weeks ahead. Last-minute availability depends on our weekly baking schedule—send a quick DM or email to check!</p>
+          </details>
+          <details>
+            <summary>How does Porch Pickup in 95823 work? <span>+</span></summary>
+            <p>Once your order is confirmed, you'll receive the exact Sacramento (95823) pickup address and your scheduled pickup window so your treats are fresh and ready right when you arrive.</p>
+          </details>
+          <details>
+            <summary>How fast will I get a reply to my inquiry? <span>+</span></summary>
+            <p>Chef Steph replies to all custom cake forms, emails, and Instagram DMs within <strong>1 business day</strong>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Warm Brown Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Mini Cakes Sacramento</h3>
+        <p>Licensed Micro Bakery in Sacramento County, California (Porch Pickup 95823). Handcrafted by Chef Steph Carter (@chefstephcarter).</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home" onclick="showPage('home')">Home</a></li>
+          <li><a href="#menu" onclick="showPage('menu')">Menu &amp; Prices</a></li>
+          <li><a href="#custom" onclick="showPage('custom')">Custom Cake Inquiry</a></li>
+          <li><a href="#gallery" onclick="showPage('gallery')">Photo Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Order &amp; Connect</h3>
+        <ul>
+          <li><a href="https://bakesy.app" target="_blank" rel="noopener">Bakesy Shop</a></li>
+          <li><a href="https://doordash.com" target="_blank" rel="noopener">DoorDash Delivery</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram (@minicakecafe)</a></li>
+          <li><a href="https://www.facebook.com/share/1FjnuBSTVi/" target="_blank" rel="noopener">Facebook Page</a></li>
+          <li><a href="mailto:minicakecafe@gmail.com">minicakecafe@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Order / DM Bar -->
+  <div class="sticky-mobile-bar">
+    <a href="https://bakesy.app" target="_blank" rel="noopener" style="background:var(--pink-deep); color:#fff;">🧁 Order Now</a>
+    <button type="button" onclick="showPage('custom')" style="background:var(--blossom); color:var(--brown);">✨ Custom Cake</button>
+    <a href="https://ig.me" target="_blank" rel="noopener" style="background:var(--brown); color:#fff;">💬 DM</a>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      document.getElementById('navLinks').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const contact = document.getElementById('custContact').value.trim();
+      const date = document.getElementById('eventDate').value;
+      const occasion = document.getElementById('occasion').value;
+      const guests = document.getElementById('guests').value.trim() || 'Not specified';
+      const flavor = document.getElementById('flavor').value.trim() || 'Open to recommendations';
+      const notes = document.getElementById('notes').value.trim();
+
+      const subject = encodeURIComponent(`Custom Cake Inquiry - ${occasion} (${date})`);
+      const body = encodeURIComponent(
+        `Hi Chef Steph,\n\nI would like to request a custom order from Mini Cakes Sacramento:\n\n` +
+        `• Name: ${name}\n` +
+        `• Email / Phone: ${contact}\n` +
+        `• Event Date: ${date}\n` +
+        `• Occasion: ${occasion}\n` +
+        `• Estimated Guests: ${guests}\n` +
+        `• Preferred Flavor(s): ${flavor}\n` +
+        `• Theme & Design Notes:\n${notes}\n\nThank you!`
+      );
+
+      window.location.href = `mailto:minicakecafe@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
